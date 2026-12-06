@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Terry 的待办清单：Flask + SQLite 全栈应用，支持子任务、标签、重复任务、搜索和统计。">
+<title>待办清单 · Terry</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>待办清单</h1>
+<p class="sub">Flask + SQLite 全栈版：数据存在服务器数据库里，换设备也能同步（需部署后端）。</p>
+<div id="offlineBanner" class="banner" hidden>后端连不上，已切换到浏览器本地模式（localStorage），数据只保存在本机。</div>
+
+<div class="card stats" id="stats">
+  <div class="stat"><b id="statTotal">0</b><span>全部</span></div>
+  <div class="stat"><b id="statActive">0</b><span>未完成</span></div>
+  <div class="stat"><b id="statDoneWeek">0</b><span>本周完成</span></div>
+  <div class="stat warn"><b id="statOverdue">0</b><span>已逾期</span></div>
+</div>
+
+<div class="card">
+  <div class="add-row">
+    <input type="text" id="titleInput" placeholder="输入待办事项，回车添加…" maxlength="200">
+    <select id="categorySelect" aria-label="分类">
+      <option value="work">工作</option>
+      <option value="life">生活</option>
+      <option value="other">其他</option>
+    </select>
+    <select id="prioritySelect" aria-label="优先级">
+      <option value="medium">中优先级</option>
+      <option value="high">高优先级</option>
+      <option value="low">低优先级</option>
+    </select>
+    <input type="date" id="dueInput" aria-label="截止日期">
+    <select id="recurringSelect" aria-label="重复">
+      <option value="none">不重复</option>
+      <option value="daily">每天重复</option>
+      <option value="weekly">每周重复</option>
+    </select>
+    <input type="text" id="tagsInput" placeholder="标签，逗号分隔，如：学习,紧急" style="flex:1;min-width:160px;padding:10px 12px;border:1px solid #ccc;border-radius:8px;font-size:14px;">
+    <button id="addBtn">添加</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <input type="search" id="searchInput" placeholder="搜索标题或标签…">
+    <select id="sortSelect" aria-label="排序">
+      <option value="created">按创建时间</option>
+      <option value="due">按截止日期</option>
+      <option value="priority">按优先级</option>
+      <option value="title">按标题</option>
+    </select>
+    <select id="tagFilter" aria-label="按标签筛选"><option value="">全部标签</option></select>
+  </div>
+  <div class="filters">
+    <button data-filter="all" class="active">全部</button>
+    <button data-filter="active">未完成</button>
+    <button data-filter="done">已完成</button>
+    <span class="count" id="countText"></span>
+  </div>
+  <div id="taskList"></div>
+  <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+    <button id="clearDoneBtn" class="danger">清除已完成</button>
+    <button id="exportBtn" class="secondary">导出 JSON</button>
+    <button id="importBtn" class="secondary">导入 JSON</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <span class="note">子任务、标签、重复任务都已保存到数据库；后端断开时自动用本地模式。</span>
+  </div>
+</div>
+
+<footer class="note">Terry — X: <a href="https://x.com/skyxxzam">@skyxxzam</a> — skyxxzam@gmail.com</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
